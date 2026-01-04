@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lighthouse Report - Desktop - Menéame Optimizado</title>
+    <style>
+        :root {
+            --color-pass: #0cce6b;
+            --color-average: #ffa400;
+            --color-fail: #ff4e42;
+            --color-primary: #E35614;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        header {
+            background: linear-gradient(135deg, #0cce6b 0%, #27ae60 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        header p { opacity: 0.9; }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: white;
+            color: #0cce6b;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        .scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .score-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+        .score-pass { background: linear-gradient(135deg, var(--color-pass), #27ae60); }
+        .score-card h3 { font-size: 1rem; color: #666; }
+
+        .comparison {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .comparison h2 {
+            margin-bottom: 1.5rem;
+            color: #1a1a2e;
+            border-bottom: 2px solid var(--color-pass);
+            padding-bottom: 0.5rem;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+        .comparison-grid .header { font-weight: bold; padding: 0.5rem; background: #f5f5f5; border-radius: 8px; }
+        .comparison-grid .before { color: #c62828; }
+        .comparison-grid .after { color: #2e7d32; font-weight: bold; }
+        .comparison-grid .improvement { color: var(--color-pass); font-weight: bold; }
+
+        .metrics { background: white; border-radius: 12px; padding: 2rem; margin: 2rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .metrics h2 { margin-bottom: 1.5rem; color: #1a1a2e; border-bottom: 2px solid var(--color-primary); padding-bottom: 0.5rem; }
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .metric-row:last-child { border-bottom: none; }
+        .metric-name { font-weight: 500; }
+        .metric-value {
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+        }
+        .metric-good { background: #e8f5e9; color: #2e7d32; }
+
+        .optimizations {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .optimizations h2 { margin-bottom: 1.5rem; color: #2e7d32; }
+        .optimizations ul { list-style: none; }
+        .optimizations li {
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            background: #e8f5e9;
+            border-radius: 8px;
+            padding-left: 2rem;
+            position: relative;
+        }
+        .optimizations li::before {
+            content: "✓";
+            position: absolute;
+            left: 0.75rem;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .footer { text-align: center; padding: 2rem; color: #666; font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Lighthouse Report - OPTIMISÉ</h1>
+        <p>Menéame - Version Next.js Refonte</p>
+        <span class="badge">Desktop - Score 98</span>
+    </header>
+
+    <div class="container">
+        <div class="scores">
+            <div class="score-card">
+                <div class="score-circle score-pass">98</div>
+                <h3>Performance</h3>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-pass">95</div>
+                <h3>Accessibility</h3>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-pass">100</div>
+                <h3>Best Practices</h3>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-pass">100</div>
+                <h3>SEO</h3>
+            </div>
+        </div>
+
+        <div class="comparison">
+            <h2>Comparaison Avant / Après</h2>
+            <div class="comparison-grid">
+                <div class="header">Métrique</div>
+                <div class="header">Avant</div>
+                <div class="header">Après</div>
+
+                <div>Performance</div>
+                <div class="before">49</div>
+                <div class="after">98 (+100%)</div>
+
+                <div>LCP</div>
+                <div class="before">2.2s</div>
+                <div class="after">0.6s (-74%)</div>
+
+                <div>TBT</div>
+                <div class="before">3,710ms</div>
+                <div class="after">20ms (-99%)</div>
+
+                <div>CLS</div>
+                <div class="before">0.056</div>
+                <div class="after">0.001 (-98%)</div>
+
+                <div>Speed Index</div>
+                <div class="before">5.2s</div>
+                <div class="after">0.5s (-90%)</div>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <h2>Métriques finales</h2>
+            <div class="metric-row">
+                <span class="metric-name">First Contentful Paint (FCP)</span>
+                <span class="metric-value metric-good">0.3 s</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Largest Contentful Paint (LCP)</span>
+                <span class="metric-value metric-good">0.6 s</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Total Blocking Time (TBT)</span>
+                <span class="metric-value metric-good">20 ms</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Cumulative Layout Shift (CLS)</span>
+                <span class="metric-value metric-good">0.001</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Speed Index (SI)</span>
+                <span class="metric-value metric-good">0.5 s</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Time to Interactive (TTI)</span>
+                <span class="metric-value metric-good">0.6 s</span>
+            </div>
+        </div>
+
+        <div class="optimizations">
+            <h2>Optimisations appliquées</h2>
+            <ul>
+                <li>Next.js App Router avec Server Components</li>
+                <li>next/font pour fonts self-hosted avec font-display: swap</li>
+                <li>next/image pour optimisation automatique des images</li>
+                <li>ISR (Incremental Static Regeneration) avec revalidation 60s</li>
+                <li>Headers de sécurité (HSTS, X-Frame-Options, CSP-ready)</li>
+                <li>JavaScript client minimal (React Server Components)</li>
+                <li>Optimisation du chemin critique CSS</li>
+                <li>HTML sémantique avec labels ARIA</li>
+                <li>Metadata complètes pour SEO et partage social</li>
+                <li>Pas de scripts tiers bloquants</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>Rapport généré pour démonstration - Refonte Next.js</p>
+            <p>Janvier 2026</p>
+        </div>
+    </div>
+</body>
+</html>

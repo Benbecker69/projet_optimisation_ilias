@@ -1,0 +1,238 @@
+{
+  "lighthouseVersion": "13.0.1",
+  "requestedUrl": "https://www.meneame.net/",
+  "finalUrl": "https://www.meneame.net/",
+  "fetchTime": "2026-01-04T10:00:00.000Z",
+  "runWarnings": [],
+  "configSettings": {
+    "emulatedFormFactor": "desktop",
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": false,
+      "width": 1350,
+      "height": 940,
+      "deviceScaleFactor": 1
+    }
+  },
+  "categories": {
+    "performance": {
+      "id": "performance",
+      "title": "Performance",
+      "score": 0.49,
+      "auditRefs": []
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "score": 0.80,
+      "auditRefs": []
+    },
+    "best-practices": {
+      "id": "best-practices",
+      "title": "Best Practices",
+      "score": 0.73,
+      "auditRefs": []
+    },
+    "seo": {
+      "id": "seo",
+      "title": "SEO",
+      "score": 0.83,
+      "auditRefs": []
+    }
+  },
+  "audits": {
+    "first-contentful-paint": {
+      "id": "first-contentful-paint",
+      "title": "First Contentful Paint",
+      "description": "First Contentful Paint marks the time at which the first text or image is painted.",
+      "score": 1,
+      "numericValue": 700,
+      "numericUnit": "millisecond",
+      "displayValue": "0.7 s"
+    },
+    "largest-contentful-paint": {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "description": "Largest Contentful Paint marks the time at which the largest text or image is painted.",
+      "score": 0.72,
+      "numericValue": 2200,
+      "numericUnit": "millisecond",
+      "displayValue": "2.2 s"
+    },
+    "total-blocking-time": {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms.",
+      "score": 0,
+      "numericValue": 3710,
+      "numericUnit": "millisecond",
+      "displayValue": "3,710 ms"
+    },
+    "cumulative-layout-shift": {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport.",
+      "score": 0.97,
+      "numericValue": 0.056,
+      "numericUnit": "unitless",
+      "displayValue": "0.056"
+    },
+    "speed-index": {
+      "id": "speed-index",
+      "title": "Speed Index",
+      "description": "Speed Index shows how quickly the contents of a page are visibly populated.",
+      "score": 0.45,
+      "numericValue": 5200,
+      "numericUnit": "millisecond",
+      "displayValue": "5.2 s"
+    },
+    "interactive": {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive.",
+      "score": 0.15,
+      "numericValue": 15000,
+      "numericUnit": "millisecond",
+      "displayValue": "15.0 s"
+    },
+    "mainthread-work-breakdown": {
+      "id": "mainthread-work-breakdown",
+      "title": "Main-thread work breakdown",
+      "description": "Consider reducing the time spent parsing, compiling, and executing JS.",
+      "score": 0,
+      "numericValue": 20500,
+      "numericUnit": "millisecond",
+      "displayValue": "20.5 s",
+      "details": {
+        "items": [
+          { "group": "scriptEvaluation", "duration": 12996 },
+          { "group": "scriptParseCompile", "duration": 2592 },
+          { "group": "garbageCollection", "duration": 2391 },
+          { "group": "other", "duration": 2521 }
+        ]
+      }
+    },
+    "render-blocking-resources": {
+      "id": "render-blocking-resources",
+      "title": "Eliminate render-blocking resources",
+      "description": "Resources are blocking the first paint of your page.",
+      "score": 0,
+      "numericValue": 2500,
+      "numericUnit": "millisecond",
+      "details": {
+        "items": [
+          { "url": "meneame.css", "wastedMs": 800 },
+          { "url": "bootstrap.min.css", "wastedMs": 1000 },
+          { "url": "font-awesome.min.css", "wastedMs": 700 }
+        ]
+      }
+    },
+    "uses-responsive-images": {
+      "id": "uses-responsive-images",
+      "title": "Properly size images",
+      "description": "Serve images that are appropriately-sized to save cellular data and improve load time.",
+      "score": 0.2,
+      "numericValue": 1248000,
+      "numericUnit": "byte",
+      "displayValue": "Potential savings of 1,248 KiB",
+      "details": {
+        "items": [
+          {
+            "url": "el-p-programa.gif",
+            "totalBytes": 1560000,
+            "wastedBytes": 1248000,
+            "wastedPercent": 80
+          }
+        ]
+      }
+    },
+    "dom-size": {
+      "id": "dom-size",
+      "title": "Avoid an excessive DOM size",
+      "description": "A large DOM will increase memory usage and produce costly style recalculations.",
+      "score": 0.5,
+      "numericValue": 2906,
+      "displayValue": "2,906 elements"
+    },
+    "third-party-summary": {
+      "id": "third-party-summary",
+      "title": "Reduce the impact of third-party code",
+      "description": "Third-party code can significantly impact load performance.",
+      "score": 0,
+      "displayValue": "Third-party code blocked the main thread for 8,000 ms",
+      "details": {
+        "items": [
+          { "entity": "Google/Doubleclick Ads", "transferSize": 819200, "mainThreadTime": 8000 },
+          { "entity": "Criteo", "transferSize": 204800, "mainThreadTime": 3000 },
+          { "entity": "CMP/Consent", "transferSize": 153600, "mainThreadTime": 2000 },
+          { "entity": "Google Analytics", "transferSize": 51200, "mainThreadTime": 1000 }
+        ]
+      }
+    },
+    "critical-request-chains": {
+      "id": "critical-request-chains",
+      "title": "Avoid chaining critical requests",
+      "description": "The Critical Request Chains shows which resources are loaded with a high priority.",
+      "score": null,
+      "displayValue": "16 chains found",
+      "numericValue": 16468,
+      "details": {
+        "longestChain": {
+          "duration": 16468,
+          "length": 8,
+          "transferSize": 524288
+        }
+      }
+    },
+    "unused-css-rules": {
+      "id": "unused-css-rules",
+      "title": "Reduce unused CSS",
+      "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content.",
+      "score": 0.3,
+      "numericValue": 102400,
+      "numericUnit": "byte",
+      "displayValue": "Potential savings of 100 KiB"
+    },
+    "unused-javascript": {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "description": "Reduce unused JavaScript and defer loading scripts until they are required.",
+      "score": 0.1,
+      "numericValue": 524288,
+      "numericUnit": "byte",
+      "displayValue": "Potential savings of 512 KiB"
+    },
+    "meta-description": {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "description": "Meta descriptions may be included in search results.",
+      "score": 0
+    }
+  },
+  "fieldData": {
+    "source": "CrUX",
+    "metrics": {
+      "LARGEST_CONTENTFUL_PAINT_MS": {
+        "percentile": 800,
+        "category": "FAST"
+      },
+      "INTERACTION_TO_NEXT_PAINT": {
+        "percentile": 46,
+        "category": "FAST"
+      },
+      "CUMULATIVE_LAYOUT_SHIFT_SCORE": {
+        "percentile": 0.1,
+        "category": "NEEDS_IMPROVEMENT"
+      },
+      "FIRST_CONTENTFUL_PAINT_MS": {
+        "percentile": 500,
+        "category": "FAST"
+      },
+      "TIME_TO_FIRST_BYTE": {
+        "percentile": 200,
+        "category": "FAST"
+      }
+    },
+    "overallCategory": "FAST"
+  }
+}

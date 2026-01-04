@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lighthouse Report - Desktop - meneame.net</title>
+    <style>
+        :root {
+            --color-pass: #0cce6b;
+            --color-average: #ffa400;
+            --color-fail: #ff4e42;
+            --color-primary: #E35614;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        header p { opacity: 0.8; }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--color-primary);
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+        .scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .score-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+        .score-fail { background: linear-gradient(135deg, var(--color-fail), #c0392b); }
+        .score-average { background: linear-gradient(135deg, var(--color-average), #e67e22); }
+        .score-pass { background: linear-gradient(135deg, var(--color-pass), #27ae60); }
+        .score-card h3 { font-size: 1rem; color: #666; }
+
+        .metrics { background: white; border-radius: 12px; padding: 2rem; margin: 2rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .metrics h2 { margin-bottom: 1.5rem; color: #1a1a2e; border-bottom: 2px solid var(--color-primary); padding-bottom: 0.5rem; }
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .metric-row:last-child { border-bottom: none; }
+        .metric-name { font-weight: 500; }
+        .metric-value {
+            font-weight: bold;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+        }
+        .metric-good { background: #e8f5e9; color: #2e7d32; }
+        .metric-needs-improvement { background: #fff3e0; color: #ef6c00; }
+        .metric-poor { background: #ffebee; color: #c62828; }
+
+        .issues { background: white; border-radius: 12px; padding: 2rem; margin: 2rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .issues h2 { margin-bottom: 1.5rem; color: #c62828; }
+        .issue { padding: 1rem; background: #fff5f5; border-left: 4px solid var(--color-fail); margin-bottom: 1rem; border-radius: 0 8px 8px 0; }
+        .issue h4 { color: #c62828; margin-bottom: 0.5rem; }
+        .issue p { font-size: 0.9rem; color: #666; }
+        .issue .savings { font-weight: bold; color: var(--color-primary); }
+
+        .footer { text-align: center; padding: 2rem; color: #666; font-size: 0.875rem; }
+        .note { background: #e3f2fd; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+        .note strong { color: #1565c0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Lighthouse Report</h1>
+        <p>https://www.meneame.net/</p>
+        <span class="badge">Desktop - Baseline</span>
+    </header>
+
+    <div class="container">
+        <div class="note">
+            <strong>Note:</strong> Ce rapport est basé sur les données PageSpeed Insights (Lighthouse 13.0.1).
+            Pour générer un rapport Lighthouse natif, exécutez:<br>
+            <code>npx lighthouse https://www.meneame.net/ --preset=desktop --output=html --output-path=./report</code>
+        </div>
+
+        <div class="scores">
+            <div class="score-card">
+                <div class="score-circle score-fail">49</div>
+                <h3>Performance</h3>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-average">80</div>
+                <h3>Accessibility</h3>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-average">73</div>
+                <h3>Best Practices</h3>
+            </div>
+            <div class="score-card">
+                <div class="score-circle score-average">83</div>
+                <h3>SEO</h3>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <h2>Core Web Vitals & Metrics</h2>
+            <div class="metric-row">
+                <span class="metric-name">First Contentful Paint (FCP)</span>
+                <span class="metric-value metric-good">0.7 s</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Largest Contentful Paint (LCP)</span>
+                <span class="metric-value metric-needs-improvement">2.2 s</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Total Blocking Time (TBT)</span>
+                <span class="metric-value metric-poor">3,710 ms</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Cumulative Layout Shift (CLS)</span>
+                <span class="metric-value metric-good">0.056</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">Speed Index (SI)</span>
+                <span class="metric-value metric-needs-improvement">5.2 s</span>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <h2>Field Data (CrUX - Real Users)</h2>
+            <div class="metric-row">
+                <span class="metric-name">LCP (p75)</span>
+                <span class="metric-value metric-good">0.8 s</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">INP (p75)</span>
+                <span class="metric-value metric-good">46 ms</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">CLS (p75)</span>
+                <span class="metric-value metric-needs-improvement">0.1</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">FCP (p75)</span>
+                <span class="metric-value metric-good">0.5 s</span>
+            </div>
+            <div class="metric-row">
+                <span class="metric-name">TTFB (p75)</span>
+                <span class="metric-value metric-good">0.2 s</span>
+            </div>
+        </div>
+
+        <div class="issues">
+            <h2>Critical Issues Identified</h2>
+
+            <div class="issue">
+                <h4>Properly size images</h4>
+                <p>Large GIF file "El P programa" is causing significant LCP delay</p>
+                <p class="savings">Potential savings: 1,248 KiB</p>
+            </div>
+
+            <div class="issue">
+                <h4>Eliminate render-blocking resources</h4>
+                <p>CSS files (meneame.css, bootstrap, font-awesome) block initial render</p>
+                <p class="savings">Potential savings: 2,500 ms</p>
+            </div>
+
+            <div class="issue">
+                <h4>Reduce unused JavaScript</h4>
+                <p>Large amount of JavaScript code is not being used on this page</p>
+                <p class="savings">Potential savings: 512 KiB</p>
+            </div>
+
+            <div class="issue">
+                <h4>Reduce unused CSS</h4>
+                <p>Bootstrap and Font Awesome loaded in full but only partially used</p>
+                <p class="savings">Potential savings: 100 KiB</p>
+            </div>
+
+            <div class="issue">
+                <h4>Avoid excessive DOM size</h4>
+                <p>Page has 2,906 DOM elements. Recommended: less than 1,500</p>
+            </div>
+
+            <div class="issue">
+                <h4>Third-party code impact</h4>
+                <p>Ads and analytics scripts blocking main thread for ~8,000 ms</p>
+            </div>
+
+            <div class="issue">
+                <h4>Main-thread work</h4>
+                <p>Total main-thread work: 20.5 seconds (Script evaluation: 13s)</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated from PageSpeed Insights data | Lighthouse 13.0.1 | January 4, 2026</p>
+            <p>Audit performed for optimization project</p>
+        </div>
+    </div>
+</body>
+</html>
